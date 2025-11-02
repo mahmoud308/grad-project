@@ -1,0 +1,43 @@
+eV=1/27.2113834
+AA=1/0.529177208
+meff 0.42
+Ei 0.025*eV
+
+potential 1 10*eV 0 // potential outside squear
+
+potential 2 0*eV 0    // potential inside squear
+
+
+     ////////////////the squer well/////////////////
+a=30*AA
+b=a
+c=10*AA
+A=35*AA
+B=A
+
+//add-polygon-boundary 4 2 1 a -b a b n -a b n -a -b n a -b n 
+
+//add-polygon-boundary 4 1 2 A -B A B n1 -A B n1 -A -B n1 A -B n1 
+
+
+
+//write-geometry squer_0.dat
+//write-regions 300 reg_squer.dat
+
+//LDOS-rE-BEM 3*a/4 0 3*a/4 0 1 -0.1*eV 1*eV 100 squer_x3y0_V10000meV.dat
+
+
+//LDOS-xy-BEM -a-c -a-c 2*(a+c) 2*(a+c) 0.23333*eV 150 150 LDOS_squearD3x_0.23333mev.dat
+
+//end
+
+
+
+
+
+    
+
+
+
+
+

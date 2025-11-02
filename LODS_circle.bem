@@ -1,0 +1,41 @@
+eV=1/27.2113834
+AA=1/0.529177208
+meff 0.42
+Ei 0.025*eV
+
+
+
+potential 1 10*eV 0 // potential outside circle
+
+potential 2 0*eV 0    // potential inside circle
+
+
+
+a=30*AA
+b=a
+c=10*AA
+A=35*AA
+B=A
+
+
+    ////////////////////the circle well /////////////////
+
+
+
+add-arc-boundary 2 1 0 0 a a 0 0 360 n
+
+
+
+//write-geometry circle_0.dat
+//write-regions 300 reg_circle.dat
+
+//LDOS-rE-BEM 0 0  0 0 1 -0.1*eV 1*eV 100 circle_x0y0_V10000meV.dat
+
+//LDOS-xy-BEM -a-c -a-c 2*(a+c) 2*(a+c) 0.97778*eV 150 150 LDOS_circleD2_0.97778mev.dat
+
+//end
+
+
+
+
+

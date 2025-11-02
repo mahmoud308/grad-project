@@ -1,0 +1,57 @@
+eV=1/27.2113834
+AA=1/0.529177208
+meff 0.42
+Ei 0.025*eV
+
+
+
+potential 1 10*eV 0 // potential outside hexagon
+
+potential 2 0*eV 0    // potential inside hexagon
+
+
+//a=(16/2)*sqrt(3)*AA  //corespond to inner D of 32AA
+//A=(49/2)*sqrt(3)*AA  
+//a=(25/2)*sqrt(3)*AA  //corespond to inner D of 50AA
+//A=(63/2)*sqrt(3)*AA
+a=(34/2)*sqrt(3)*AA  //corespond to inner D of 68AA
+//A=(75/2)*sqrt(3)*AA
+//a=(49/2)*sqrt(3)*AA  //coresponc to inner D of 98AA
+//A=(83/2)*sqrt(3)*AA
+
+//a=(68/2)*sqrt(3)*AA  //coresponc to inner D of 136AA
+//a=(34)*AA    //coresponc to inner D of 68AA
+
+b=sqrt(3)*a
+//B=sqrt(3)*A
+n=35
+n1=22
+
+add-polygon-boundary 6 2 1 a 0 a/2 b/2 n -a/2 b/2 n -a 0 n -a/2 -b/2 n a/2 -b/2 n a 0 n
+
+//add-polygon-boundary 6 1 2 A 0 A/2 B/2 n1 -A/2 B/2 n1 -A 0 n1 -A/2 -B/2 n1 A/2 -B/2 n1 A 0 n1
+
+//write-geometry hexa_0.dat
+write-regions 300 reg_hex.dat
+end
+
+         ////////////////LDOS //////////////
+//LDOS-rE-BEM x0 y0 x1 y1 nr E0 E1 nE output-file
+
+//LDOS-rE-BEM 0 0 0 0 1 -0.1*eV 1*eV 100 hexa/DOs_x0y0_V210meV_34.dat
+/////////
+//LDOS-rE-BEM a/2 0 a/2 0 1 0 1*eV 100 hexa/dos_xa_2y0.dat
+//LDOS-rE-BEM 3/4*a 0 3/4*a 0 1 0 1*eV 100 hexa/DOs_xa_4y0.dat
+//LDOS-rE-BEM 0 b/4 0 b/4 1 0 1*eV 100 hexa/DOs_ya_2x0.dat
+//LDOS-rE-BEM 0 3*b/8 0 3*b/8 1 0 1*eV 100 hexa/DOs_ya_4x0.dat
+
+//LDOS-rE-BEM 0 0 0 0 1 0 1*eV 100 hexa/DOs_x0y0.dat
+//LDOS-rE-BEM a/2 0 a/2 0 1 0 1*eV 100 hexa/DOs_xa_2y0.dat
+//LDOS-rE-BEM 3/4*a 0 3/4*a 0 1 0 1*eV 100 hexa/DOs_xa_4y0.dat
+//LDOS-rE-BEM 0 b/4 0 b/4 1 0 1*eV 100 hexa/DOs_ya_2x0.dat
+//LDOS-rE-BEM 0 3*b/8 0 3*b/8 1 0 1*eV 100 hexa/DOs_ya_4x0.dat
+
+//end
+
+
+
